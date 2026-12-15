@@ -23,7 +23,7 @@ import { Ionicons } from '@expo/vector-icons';
 
 // Uses EXPO_PUBLIC_API_URL in production .env, falls back to local IPv4 for Expo Go testing
 const API_BASE_URL =
-  process.env.EXPO_PUBLIC_API_URL || 'http://192.168.1.100:5000/api';
+  process.env.EXPO_PUBLIC_API_URL || 'https://vms-app-backend.onrender.com/api';
 
 const THEMES = {
   light: {
