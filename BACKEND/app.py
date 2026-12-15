@@ -20,8 +20,19 @@ CORS(app)
 # --- Email Configuration ---
 SMTP_SERVER = EMAIL_CONFIG["smtp_server"]
 SMTP_PORT = EMAIL_CONFIG["smtp_port"]
+SMTP_LOGIN = EMAIL_CONFIG.get("smtp_login", EMAIL_CONFIG["sender_email"])
 SENDER_EMAIL = EMAIL_CONFIG["sender_email"]
 SENDER_PASSWORD = EMAIL_CONFIG["sender_password"]
+
+
+@app.route("/", methods=["GET"])
+def health_check():
+    """Health check endpoint for Render deployment verification."""
+    conn = get_db_connection()
+    if not conn:
+        return jsonify({"status": "error", "database": "disconnected"}), 500
+    conn.close()
+    return jsonify({"status": "ok", "database": "connected"}), 200
 
 
 def is_valid_email(email):
@@ -45,7 +56,7 @@ def send_email_async(to_email, subject, body_text):
 
             with smtplib.SMTP(SMTP_SERVER, SMTP_PORT) as server:
                 server.starttls()
-                server.login(SENDER_EMAIL, SENDER_PASSWORD)
+                server.login(SMTP_LOGIN, SENDER_PASSWORD)
                 server.send_message(msg)
             print(f"Email sent successfully to {to_email}")
         except Exception as err:
