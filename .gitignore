@@ -41,8 +41,6 @@ yarn-error.*
 /android
 
 # Python / Flask Backend Secrets
-config.py
-**/config.py
 .env
 **/.env
 __pycache__/
